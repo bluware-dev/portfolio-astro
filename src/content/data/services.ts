@@ -1,7 +1,7 @@
-// src/content/data/services.ts
+//  content/data/services.ts
 
-import type { ServiceItem } from '@/content/data/types.ts';
-import type { LangMap } from '@/content/types.ts';
+import type { LangMap } from '@/content/types';
+import type { ServiceItem } from '@/content/types/schema';
 
 export const servicesDataLangMap: LangMap<ServiceItem[]> = {
 	es: [

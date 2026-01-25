@@ -1,31 +1,103 @@
-# Adding Multiple Languages
+# Multi-language content management
 
-> This minimalist convention provides a modular and scalable way to add multilingual support. It is suitable when a project requires more than three or four languages, or when the content includes long paragraphs that must remain organized and decoupled.
+> Modular and scalable architecture for multi-language content. Mirrors `components/` structure by separating data (`data/`), view configuration (`sections/`), and interfaces (`features/`).
 
-Organize multilingual content under `src/content/` by creating one folder per language:
-
-```sh
-
-src/content/en/  # Optional → You can use src/content/{data, tags, ...} as the default language
-src/content/es/
-src/content/fr/
-
-```
-
-Each language must replicate the same internal structure:
+## Structure
 
 ```sh
-
-src/content/<lang>/data/
-src/content/<lang>/tags/
-...
-
+src/content/
+├── data/
+│   ├── profile.ts          # Profiles, static data
+│   ├── services.ts         # Services offered
+│   ├── showcase.ts         # Projects/portfolio
+│   ├── experience.ts       # Professional experience
+│   ├── socials.ts          # Social networks
+│   └── index.ts
+├── sections/               # Labels and section text
+│   ├── About.ts
+│   ├── Contact.ts
+│   ├── Experience.ts
+│   ├── Hero.ts
+│   ├── Services.ts
+│   ├── Showcase.ts
+│   └── index.ts
+├── features/               # Reusable component text
+│   ├── Navbar.ts
+│   ├── Footer.ts
+│   └── index.ts
+├── types/
+│   ├── lang.ts             # LangMap<T> interface
+│   ├── schema.ts           # Data and section types
+│   └── index.ts
+└── index.ts                # Single export: content
 ```
 
-With the structure defined, import the required dictionaries in:
+## Naming convention
 
-- `src/pages/index.astro` (default language)
-- `src/pages/<lang>/index.astro` (other languages)
+- **`*DataLangMap`** → Multi-language data (`servicesDataLangMap`)
+- **`*LangMap`** → Section or feature text/labels (`heroLangMap`, `navbarLangMap`)
+- **`content[lang]`** → Single access point to destructured content
 
-Pass text to components through **Props** to keep the component tree clean and decoupled.
-Define **TypeScript interfaces** to type the dictionaries and ensure consistency across all pages and components.
+## Data flow
+
+```
+App.astro
+  ↓
+import { content } from '@/content'
+  ↓
+content[lang] → { profile, features, sections, data }
+  ↓
+Pass props to components
+```
+
+## Component usage
+
+**App.astro:**
+
+```astro
+---
+import { content } from '@/content';
+
+const { lang } = Astro.props;
+const { features, sections, data } = content[lang];
+---
+
+<Layout navbar={features.navbar} footer={features.footer}>
+	<Hero hero={sections.hero} />
+	<Services lang={sections.services} services={data.services} />
+</Layout>
+```
+
+**Component.astro:**
+
+```astro
+---
+import type { HeroLang } from '@/content/types';
+
+interface Props {
+	hero: HeroLang;
+}
+
+const { hero }: Props = Astro.props;
+---
+
+<h1 set:html={hero.title} />
+<p>{hero.description}</p>
+```
+
+## Principles
+
+- **DRY**: Single `content` export eliminates redundant imports
+- **Scalable**: Adding languages requires only filling `content/es` or `content/en`
+- **Typed**: TypeScript ensures consistency via `LangMap<T>`
+- **Decoupled**: Data separated from presentation, components language-agnostic
+
+## Adding a language
+
+1. Create `content/<lang>/data/{profile,services,showcase,experience}.ts`
+2. Create `content/<lang>/sections/{Hero,About,Services,Experience,Showcase,Contact}.ts`
+3. Create `content/<lang>/features/{Navbar,Footer}.ts`
+4. Add keys to `content` object in `content/index.ts`
+5. Mirror structure from `content[es]` and `content[en]`
+
+**No file duplication, no broken imports, no boilerplate.**

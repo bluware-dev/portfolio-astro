@@ -1,7 +1,7 @@
-// src/content/tags/Showcase.ts
+// content/sections/Showcase.ts
 
-import type { ShowcaseLang } from '@/content/tags/types.ts';
-import type { LangMap } from '@/content/types.ts';
+import type { LangMap } from '@/content/types';
+import type { ShowcaseLang } from '@/content/types/schema';
 
 export const showcaseLangMap: LangMap<ShowcaseLang> = {
 	es: {

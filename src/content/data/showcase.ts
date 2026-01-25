@@ -1,7 +1,7 @@
-// src/content/data/showcase.ts
+// content/data/showcase.ts
 
-import type { ShowcaseItem } from '@/content/data/types.ts';
-import type { LangMap } from '@/content/types.ts';
+import type { LangMap } from '@/content/types';
+import type { ShowcaseItem } from '@/content/types/schema';
 
 export const showcaseDataLangMap: LangMap<ShowcaseItem[]> = {
 	es: [

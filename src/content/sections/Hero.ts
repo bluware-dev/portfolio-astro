@@ -1,9 +1,8 @@
-// src/content/tags/Hero.ts
+// content/sections/Hero.ts
 
-import { profileDataLangMap } from '../data/profile.ts';
-
-import type { HeroLang } from '@/content/tags/types.ts';
-import type { LangMap } from '@/content/types.ts';
+import { profileDataLangMap } from '@/content/data/profile';
+import type { LangMap } from '@/content/types';
+import type { HeroLang } from '@/content/types/schema';
 
 export const heroLangMap: LangMap<HeroLang> = {
 	es: {

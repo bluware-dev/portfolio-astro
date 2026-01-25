@@ -1,7 +1,7 @@
-// src/content/tags/Navbar.ts
+// content/features/Navbar.ts
 
-import type { NavbarLang } from '@/content/tags/types.ts';
-import type { LangMap } from '@/content/types.ts';
+import type { LangMap } from '@/content/types';
+import type { NavbarLang } from '@/content/types/schema';
 
 export const navbarLangMap: LangMap<NavbarLang[]> = {
 	es: [

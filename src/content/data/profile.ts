@@ -1,7 +1,7 @@
-// src/content/data/profile.ts
+// content/data/profile.ts
 
-import type { Profile, SocialItem } from '@/content/data/types.ts';
-import type { LangMap } from '@/content/types.ts';
+import type { LangMap } from '@/content/types';
+import type { Profile } from '@/content/types/schema';
 
 export const profileDataLangMap: LangMap<Profile> = {
 	es: {
@@ -23,26 +23,3 @@ export const profileDataLangMap: LangMap<Profile> = {
 		website: 'https://bluware-astro.vercel.app/en',
 	},
 };
-
-export const socials: SocialItem[] = [
-	{
-		platform: 'GitHub',
-		label: 'github.com/bluware-dev',
-		url: 'https://github.com/bluware-dev',
-	},
-	{
-		platform: 'LinkedIn',
-		label: 'linkedin.com/in/bluware',
-		url: 'https://www.linkedin.com/in/bluware/',
-	},
-	{
-		platform: 'Instagram',
-		label: '@bluware.dev',
-		url: 'https://instagram.com/bluware.dev',
-	},
-	{
-		platform: 'Email',
-		label: 'bluware.contact@gmail.com',
-		url: 'mailto:bluware.contact@gmail.com',
-	},
-];

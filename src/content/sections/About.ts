@@ -1,8 +1,8 @@
-// src/content/tags/About.ts
+// content/sections/About.ts
 
-import { profileDataLangMap } from '@/content/data/profile.ts';
-import type { AboutLang } from '@/content/tags/types.ts';
-import type { LangMap } from '@/content/types.ts';
+import { profileDataLangMap } from '@/content/data/profile';
+import type { LangMap } from '@/content/types';
+import type { AboutLang } from '@/content/types/schema';
 
 export const aboutLangMap: LangMap<AboutLang> = {
 	es: {

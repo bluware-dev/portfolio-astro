@@ -1,7 +1,7 @@
-// src/content/data/experience.ts
+// content/data/experience.ts
 
-import type { ExperienceItem } from '@/content/data/types.ts';
-import type { LangMap } from '@/content/types.ts';
+import type { LangMap } from '@/content/types';
+import type { ExperienceItem } from '@/content/types/schema';
 
 export const experienceDataLangMap: LangMap<ExperienceItem[]> = {
 	es: [
