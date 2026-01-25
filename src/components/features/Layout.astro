@@ -1,11 +1,11 @@
 ---
-// src/components/Layout.astro
+// src/components/features/Layout.astro
 
-import Navbar from '@/components/ui/Navbar.astro';
-import Footer from '@/components/ui/Footer.astro';
+import Navbar from '@/components/features/Navbar.astro';
+import Footer from '@/components/features/Footer.astro';
 import Background from '@/components/ui/Background.astro';
 
-import { type NavbarLang, type FooterLang } from '@/content/tags';
+import { type NavbarLang, type FooterLang } from '@/content/types';
 
 interface Props {
 	lang: string;
@@ -49,6 +49,7 @@ const {
 		// si gana /es -> no redirige porque raíz ya es español
 	})();
 </script>
+
 <script is:inline>
 	(() => {
 		const root = document.documentElement;
@@ -59,17 +60,7 @@ const {
 			? 'dark'
 			: 'light';
 
-		if (
-			storedTheme === 'default' ||
-			storedTheme === 'light' ||
-			storedTheme === 'dark'
-		) {
-			root.dataset.theme = storedTheme;
-		} else if (systemTheme === 'light' || systemTheme === 'dark') {
-			root.dataset.theme = systemTheme;
-		} else {
-			root.dataset.theme = 'default';
-		}
+		root.dataset.theme = storedTheme ?? systemTheme;
 	})();
 </script>
 
@@ -122,7 +113,7 @@ const {
 	isReady(initAnimations);
 </script>
 
-<html lang={lang} data-theme="default">
+<html lang={lang} data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1.0" />
@@ -174,13 +165,9 @@ const {
 		/>
 	</head>
 
-	<body class="min-h-screen w-screen">
+	<body>
 		<!-- Intro Overlay -->
-		<div
-			id="overlay"
-			class="fixed h-screen w-screen bg-white dark:bg-black"
-		>
-		</div>
+		<div id="overlay" class="bg-bg fixed h-full w-full"></div>
 		<!-- Fixed Background -->
 		<Background />
 

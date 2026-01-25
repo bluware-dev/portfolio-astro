@@ -1,5 +1,5 @@
 ---
-// src/components/features/Experience.astro
+// src/components/features/Services.astro
 
 import Heading from '@/components/ui/Heading.astro';
 import Card from '@/components/ui/Card.astro';
@@ -8,24 +8,23 @@ import Section from '@/components/ui/Section.astro';
 
 import Landing from '@/components/ui/Landing.astro';
 
-import type { ExperienceItem } from '@/content/data/types.ts';
-import type { ExperienceLang } from '@/content/tags/types.ts';
+import type { ServiceItem, ServicesLang } from '@/content/types';
 
 interface Props {
-	lang: ExperienceLang;
-	experience: ExperienceItem[];
+	lang: ServicesLang;
+	services: ServiceItem[];
 }
 
-const { lang, experience }: Props = Astro.props;
+const { lang, services }: Props = Astro.props;
 ---
 
-<Section id="experience">
+<Section id="services">
 	<Container>
-		<Landing id="experience-landing">
+		<Landing id="services-landing">
 			<Heading level={2} title={lang.title} align="center" />
 			<div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
 				{
-					experience.map((item) => (
+					services.map((item) => (
 						<Card title={item.title}>
 							<p class="text-sm opacity-80">{item.description}</p>
 						</Card>
