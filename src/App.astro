@@ -3,34 +3,18 @@
 
 import '@/styles/globals.css';
 
+import Layout from '@/components/features/Layout.astro';
+
 import {
 	About,
 	Contact,
 	Experience,
 	Hero,
-	Layout,
 	Services,
 	Showcase,
-} from '@/components/features';
+} from '@/components/sections';
 
-import {
-	aboutLangMap,
-	contactLangMap,
-	experienceLangMap,
-	FooterLangMap,
-	heroLangMap,
-	navbarLangMap,
-	servicesLangMap,
-	showcaseLangMap,
-} from '@/content/tags';
-
-import {
-	socials,
-	profileDataLangMap,
-	experienceDataLangMap,
-	servicesDataLangMap,
-	showcaseDataLangMap,
-} from '@/content/data';
+import { content } from '@/content';
 
 interface Props {
 	lang: string;
@@ -68,8 +52,8 @@ const {
 			'Elian Bluware',
 			'elian bluware',
 		],
-		jobTitle: profileDataLangMap[lang].role,
-		url: profileDataLangMap[lang].website,
+		jobTitle: content[lang].data.profile.role,
+		url: content[lang].data.profile.website,
 		worksFor: {
 			'@type': 'Organization',
 			name: 'Blu4Web',
@@ -92,24 +76,27 @@ const {
 	title={title}
 	description={description}
 	url={url}
-	navbar={navbarLangMap[lang]}
-	footer={FooterLangMap[lang]}
+	navbar={content[lang].features.navbar}
+	footer={content[lang].features.footer}
 	ogImage={ogImage}
 	jsonLd={jsonLd}
 >
-	<Hero hero={heroLangMap[lang]} />
-	<About about={aboutLangMap[lang]} />
+	<Hero hero={content[lang].sections.hero} />
+	<About about={content[lang].sections.about} />
 	<Services
-		lang={servicesLangMap[lang]}
-		services={servicesDataLangMap[lang]}
+		lang={content[lang].sections.services}
+		services={content[lang].data.services}
 	/>
 	<Experience
-		lang={experienceLangMap[lang]}
-		experience={experienceDataLangMap[lang]}
+		lang={content[lang].sections.experience}
+		experience={content[lang].data.experience}
 	/>
 	<Showcase
-		lang={showcaseLangMap[lang]}
-		showcase={showcaseDataLangMap[lang]}
+		lang={content[lang].sections.showcase}
+		showcase={content[lang].data.showcase}
 	/>
-	<Contact lang={contactLangMap[lang]} socials={socials} />
+	<Contact
+		lang={content[lang].sections.contact}
+		socials={content[lang].data.socials}
+	/>
 </Layout>
