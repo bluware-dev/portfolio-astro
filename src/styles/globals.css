@@ -4,52 +4,32 @@
 @import './tokens.css';
 @import './triggers.css';
 
-/* Globals */
+/* ========================================
+	Globals
+======================================== */
 html {
 	scroll-behavior: smooth;
 	overflow-x: hidden;
 }
 
-/* SoC Sections */
-
-/* Scrollbar */
-::-webkit-scrollbar,
-::-webkit-scrollbar-thumb {
-	--bg-color: var(--color-bg-light);
-	--fg-color: var(--color-fg-light);
-}
-[data-theme='dark'] ::-webkit-scrollbar,
-[data-theme='dark'] ::-webkit-scrollbar-thumb {
-	--bg-color: var(--color-bg-dark);
-	--fg-color: var(--color-fg-dark);
-}
+/* ========================================
+	Scrollbar
+======================================== */
 ::-webkit-scrollbar {
 	@apply w-1 sm:w-2 md:w-1.5 lg:w-2.5;
 	background-color: transparent;
 	height: auto;
 }
+
 ::-webkit-scrollbar-thumb {
-	background-color: var(--fg-color);
-	border-radius: 6px 0px 0px 6px;
+	background-color: var(--color-fg);
+	border-radius: 6px 0 0 6px;
 }
 
-/* Background */
-[data-theme='dark'] body {
-	--bg-color: var(--color-bg-dark);
-	--fg-color: var(--color-fg-dark);
-}
+/* ========================================
+	Body
+======================================== */
 body {
-	--bg-color: var(--color-bg-light);
-	--fg-color: var(--color-fg-light);
-
-	background-color: var(--bg-color);
-	color: var(--fg-color);
-}
-
-/* Navbar Theme SVG */
-[data-theme='dark'] #theme-switch {
-	filter: invert(100%);
-}
-#theme-switch {
-	filter: invert(0%);
+	background-color: var(--color-bg);
+	color: var(--color-fg);
 }

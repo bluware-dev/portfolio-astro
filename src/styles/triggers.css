@@ -1,22 +1,32 @@
 /* Triggers Globales */
-/* Nota: usar opacity-1 en vez de opacity-0 para evitar romper el algoritmo LCP */
+/* Nota: usar opacity-1 en vez de opacity-0 para evitar LCP <- text-bg en hero para disimular carga */
 @layer utilities {
+	/* Global default trigger for landing animation */
 	[data-animate='landing'] {
-		@apply translate-y-75 opacity-1 blur-[2px] transition-[opacity,blur,translate] delay-250 duration-500 ease-in-out will-change-transform sm:blur-xs;
+		@apply translate-y-75 opacity-0 blur-[2px] transition-[opacity,blur,translate] duration-500 ease-in-out will-change-transform sm:blur-xs;
 	}
 	[data-animate='landing'].trigger {
 		@apply translate-y-0 scroll-m-6 opacity-100 blur-none;
 	}
 
+	/* Dedicated trigger for hero-landing <- LCP handling */
+	[data-animate='landing']#hero-landing {
+		@apply translate-y-75 text-(--color-bg) opacity-1 blur-[2px] transition-[opacity,blur,translate,text] duration-500 ease-in-out will-change-transform sm:blur-xs;
+	}
+	[data-animate='landing']#hero-landing.trigger {
+		@apply translate-y-0 scroll-m-6 text-(--color-fg) opacity-100 blur-none;
+	}
+
+	/* Overlay trigger */
 	#overlay {
-		@apply pointer-events-none bg-white opacity-100 transition-opacity duration-500 ease-in-out dark:bg-black;
+		@apply pointer-events-none bg-(--color-bg) opacity-100 transition-opacity duration-500 ease-in-out;
 	}
 	#overlay.trigger {
-		@apply opacity-1;
+		@apply opacity-0;
 	}
 
 	#navbar {
-		@apply pointer-events-none -translate-y-full opacity-1 transition-[translate] delay-250 duration-500 ease-in-out will-change-transform;
+		@apply pointer-events-none -translate-y-full opacity-1 transition-[translate,opacity] delay-250 duration-250 ease-in-out will-change-transform;
 	}
 	#navbar.trigger {
 		@apply pointer-events-auto translate-y-0 opacity-100;

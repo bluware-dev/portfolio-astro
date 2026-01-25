@@ -1,17 +1,29 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* Light Vars (Default) */
-@theme light {
-	--color-bg-light: white;
-	--color-fg-light: black;
+/* ========================================
+	PALETA BASE
+======================================== */
+@theme {
+	--palette-bg: white;
+	--palette-fg: black;
+
+	--palette-bg-dark: black;
+	--palette-fg-dark: white;
 }
 
-/* Dark Vars */
-@theme dark {
-	--color-bg-dark: black;
-	--color-fg-dark: white;
+/* ========================================
+	LIGHT (default)
+======================================== */
+:root,
+[data-theme='light'] {
+	--color-bg: var(--palette-bg);
+	--color-fg: var(--palette-fg);
 }
 
-/* Utilidades */
-@layer utilities {
+/* ========================================
+	DARK
+======================================== */
+[data-theme='dark'] {
+	--color-bg: var(--palette-bg-dark);
+	--color-fg: var(--palette-fg-dark);
 }
