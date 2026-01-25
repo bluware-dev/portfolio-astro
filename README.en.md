@@ -2,9 +2,9 @@
 
 # Blu Astro Portfolio Template
 
-[🇦🇷 Versión en Español 🇪🇸](README.en.md)
+[🇪🇸 Versión en Español 🇪🇸](README.md)
 
-**Professional Portfolio Template for Astro - Multilanguage, Theming & Modular Architecture**
+**Professional Astro Portfolio Template – Multilanguage, Theming, and Modular Architecture**
 
 _Principles: Clean Architecture, Performance-First, Strict TypeScript._
 
@@ -19,18 +19,18 @@ _Principles: Clean Architecture, Performance-First, Strict TypeScript._
 
 ## 📌 Overview
 
-Template focused on **Astro SSG**, with **decoupled architecture**, **multilanguage support without dependencies**, and **theming without FOUC** using Tailwind 4.1. Ideal for:
+Template focused on **Astro SSG**, with **decoupled architecture**, **multilanguage support without dependencies**, and **FOUC-free theming** using Tailwind 4.1. Ideal for:
 
 - Personal portfolios.
-- Lightweight corporate sites.
-- Users who want to clone and scale with TypeScript and Astro.
+- Lightweight corporate websites.
+- Users who want a cloneable, scalable setup with TypeScript and Astro.
 
-The project acts as a **boilerplate**: clean, typed, and extendable structure.
+The project acts as a **boilerplate**: clean, fully typed, and extendable structure.
 
-## ⚡ Main Features
+## ⚡ Key Features
 
 - **Astro SSG + SEO:** Full metadata, JSON-LD, and OpenGraph support.
-- **Multilanguage without libraries:** i18n-like system based on `LangMap`, `/es` and `/en` routes, and 100% decoupled content.
+- **Multilanguage without libraries:** `LangMap`-based system, `/en` and `/es` routes, fully decoupled content.
 - **FOUC prevention:** Native dark/light theme system using `data-theme`.
 - **Clean architecture:** Well-defined layers: `features`, `ui`, `content`, `scripts`, and `styles`.
 - **Full typing:** Strict TypeScript for data, components, and scripts.
@@ -41,12 +41,14 @@ The project acts as a **boilerplate**: clean, typed, and extendable structure.
 ```
 src/
 ├── components/
-│   ├── features/   # Full sections (Hero, About, Services, ...)
-│   └── ui/         # Atomic components (Card, Button, Navbar)
-├── content/        # Data and texts per language (100% TS)
+│   ├── features/   # Layout UI (Layout, Navbar, Footer, ...)
+│   ├── sections/   # Full sections (Hero, About, Contact, ...)
+│   └── ui/         # Atomic components (Card, Button, Section)
+├── content/        # Data and texts by language (100% TS)
 │   ├── data/       # Profile, experience, showcase, services
-│   └── tags/       # Multilanguage dictionaries
-├── pages/          # SSG routing (/, /es, /en)
+│   ├── features/   # Multilanguage dictionaries for components
+│   └── sections/   # ...
+├── pages/          # SSG routing (/, /en, /es)
 ├── scripts/        # MobileMenu, ThemeSwitch, LangSwitch, Animations
 └── styles/         # Tailwind, tokens, global animations
 ```
@@ -56,22 +58,22 @@ src/
 ### Minimal Clean Architecture
 
 - **Atomic UI:** pure components.
-- **Independent features:** each section encapsulates its design + props.
-- **Decoupled content:** data and texts do not live in components.
-- **Minimal client scripts:** no frameworks; just DOM + scalable utilities.
+- **Independent Features/Sections:** each section/layout encapsulates its design + props.
+- **Decoupled content:** data and texts live outside components.
+- **Minimal client scripts:** no frameworks; only DOM + scalable utilities.
 
-## 🌍 Multilanguage System (no dependencies)
+## 🌍 Multilanguage System (No Dependencies)
 
 - Typed dictionaries via `LangMap<T>`.
-- Centralized control in `content/{data,tags}`.
-- Extendable to dedicated routes: `/es`, `/en`, `/{lang}`.
-- Clean props → UI fully isolated from language logic.
+- Centralized control in `content/{data,features,sections}`.
+- Extendable to dedicated routes: `/en`, `/es`, `/{lang}`.
+- Clean props → UI completely isolated from language logic.
 
-## 🎨 Tailwind 4.1 + Theming without FOUC
+## 🎨 Tailwind 4.1 + FOUC-Free Theming
 
 - Token system in `tokens.css`.
-- Variants via `@theme light` / `@theme dark`.
-- `data-theme` on `<html>` applied before render to avoid flicker.
+- Variants via Tailwind `dark:*` selector.
+- `data-theme` on `<html>` applied before render to prevent flashes.
 - Global animations and custom utilities.
 
 ## 🛠️ Installation
@@ -87,8 +89,8 @@ pnpm dev
 
 Fully compatible with:
 
-- **Vercel** (CI/CD).
-- Netlify.
+- **Vercel** (CI/CD)
+- Netlify
 
 Includes sitemap, robots.txt, and full metadata.
 
@@ -100,14 +102,14 @@ Includes sitemap, robots.txt, and full metadata.
 
 ## 🧱 Extensibility
 
-The architecture allows you to easily add:
+Architecture allows easy addition of:
 
 - More languages
 - GSAP/Motion
 - Frameworks (e.g., React)
 - ThreeJS (or R3F)
-- New sections in `features`
-- New themes in Tailwind
+- New sections in `sections` / `features`
+- New Tailwind themes
 - API consumption
 
 ## 📄 License

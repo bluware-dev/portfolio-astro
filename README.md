@@ -41,11 +41,13 @@ El proyecto actúa como **boilerplate**: estructura limpia, tipada y extendible.
 ```
 src/
 ├── components/
-│   ├── features/   # Secciones completas (Hero, About, Services, ...)
-│   └── ui/         # Componentes atómicos (Card, Button, Navbar)
+│   ├── features/   # Layout UI (Layout, Navbar, Footer, ...)
+│   ├── sections/   # Secciones completas (Hero, About, Contact, ...)
+│   └── ui/         # Componentes atómicos (Card, Button, Section)
 ├── content/        # Datos y textos por idioma (100% TS)
 │   ├── data/       # Perfil, experiencia, showcase, servicios
-│   └── tags/       # Diccionarios multilenguaje
+│   ├── features/   # Diccionarios multilenguaje basados en components
+│   └── sections/   # ...
 ├── pages/          # Enrutamiento SSG (/, /es, /en)
 ├── scripts/        # MobileMenu, ThemeSwitch, LangSwitch, Animaciones
 └── styles/         # Tailwind, tokens, animaciones globales
@@ -56,7 +58,7 @@ src/
 ### Clean Architecture Minimal
 
 - **UI atómica:** componentes puros.
-- **Features independientes:** cada sección encapsula su diseño + props.
+- **Features/Sections independientes:** cada sección/layout encapsula su diseño + props.
 - **Content desacoplado:** datos y textos no viven en componentes.
 - **Scripts de cliente minimalistas:** sin frameworks;
   solo DOM + utilidades escalables.
@@ -64,14 +66,14 @@ src/
 ## 🌍 Sistema Multilenguaje (sin dependencias)
 
 - Diccionarios tipados vía `LangMap<T>`.
-- Control centralizado en `content/{data,tags}`.
+- Control centralizado en `content/{data,features,sections}`.
 - Extendible a rutas dedicadas: `/es`, `/en`, `/{lang}`.
 - Props limpias → UI completamente aislada de lógica de idioma.
 
 ## 🎨 Tailwind 4.1 + Theming sin FOUC
 
 - Sistema de tokens en `tokens.css`.
-- Variantes via `@theme light` / `@theme dark`.
+- Variantes via tailwind `dark:*` selector.
 - `data-theme` en `<html>` aplicado antes del render para evitar parpadeos.
 - Animaciones globales y utilidades personalizadas.
 
@@ -107,7 +109,7 @@ La arquitectura permite agregar fácilmente:
 - GSAP/Motion
 - Frameworks (Ej: React)
 - ThreeJS (o R3F)
-- Nuevas secciones en `features`
+- Nuevas secciones en `sections` / `features`
 - Nuevos temas en Tailwind
 - Consumo de APIs
 
