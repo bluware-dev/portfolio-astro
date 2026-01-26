@@ -2,22 +2,19 @@
 
 /**
  * @function getNewLangPath
- * @description Lógica central: Determina la nueva ruta de idioma, alternando /en <-> /es.
- * Es una función pura, fácil de probar y sin dependencias del DOM.
- * @param {string} currentPath La ruta actual (ej: '/es').
- * @returns {string} La nueva ruta de idioma (ej: '/en' o '/en').
+ * @description Alterna entre idioma base (/) y /en.
+ * @param {string} currentPath Ruta actual.
+ * @returns {string} Nueva ruta de idioma.
  */
 function getNewLangPath(currentPath: string): string {
-	// Usamos includes para manejar rutas con más segmentos (ej. /es/page/)
-	if (currentPath.includes('/en')) {
-		return currentPath.replace('/en', '/es');
-	} else if (currentPath.includes('/es')) {
-		return currentPath.replace('/es', '/en');
+	// Si está en inglés, volver a ES raíz
+	if (currentPath.startsWith('/en')) {
+		// /en o /en/...
+		return currentPath.replace(/^\/en/, '') || '/';
 	}
 
-	// Fallback: Si no tiene idioma (ej. / o /page), va hacia /en por defecto
-	const separator = currentPath.endsWith('/') ? '' : '/';
-	return `${currentPath}${separator}en`;
+	// Caso ES (root u otras rutas futuras)
+	return `/en${currentPath === '/' ? '' : currentPath}`;
 }
 
 /**
@@ -66,6 +63,13 @@ export function setupLangSwitch(): void {
 			// Esperar a que la animación termine (1000ms) antes de redirigir
 			setTimeout(() => {
 				const newPath = getNewLangPath(currentPath);
+
+				// Persistir referencia del usuario
+				localStorage.setItem(
+					'preferredLang',
+					newPath.startsWith('/en') ? 'en' : 'es'
+				);
+
 				// Reemplaza la URL actual para evitar que la página anterior
 				// quede en el historial de navegación (buena práctica).
 				window.location.replace(newPath);

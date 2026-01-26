@@ -5,10 +5,6 @@
 		<changefreq>monthly</changefreq>
 	</url>
 	<url>
-		<loc>https://bluware-astro.vercel.app/es</loc>
-		<changefreq>monthly</changefreq>
-	</url>
-	<url>
 		<loc>https://bluware-astro.vercel.app/en</loc>
 		<changefreq>monthly</changefreq>
 	</url>

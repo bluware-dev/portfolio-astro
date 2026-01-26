@@ -33,20 +33,33 @@ const {
 <!--  Evitar FOUC en la carga inicial (lang/theme) -->
 <script is:inline>
 	(() => {
-		const p = window.location.pathname;
-		if (p.startsWith('/en') || p.startsWith('/es')) return;
+		const pref = localStorage.getItem('preferredLang');
+		const path = location.pathname;
+
+		// Si ya hay preferencia se respeta
+		if (pref) {
+			if (pref === 'en' && path === '/') {
+				location.replace('/en');
+			}
+			if (pref === 'es' && path.startsWith('/en')) {
+				location.replace('/');
+			}
+			return;
+		}
+
+		// Primera visita (sin preferencia)
+		if (path !== '/') return;
 
 		const langs = navigator.languages || [navigator.language];
+		const prefersEN = langs.some((l) => l.startsWith('en'));
 
-		const idxEN = langs.findIndex((l) => l.startsWith('en'));
-		const idxES = langs.findIndex((l) => l.startsWith('es'));
-
-		// Normalizar: -1 -> “no está”
-		const en = idxEN >= 0 ? idxEN : Infinity;
-		const es = idxES >= 0 ? idxES : Infinity;
-
-		if (en < es) location.replace('/en');
-		// si gana /es -> no redirige porque raíz ya es español
+		if (prefersEN) {
+			localStorage.setItem('preferredLang', 'en');
+			location.replace('/en');
+		} else {
+			// ES por defecto, persistir
+			localStorage.setItem('preferredLang', 'es');
+		}
 	})();
 </script>
 
