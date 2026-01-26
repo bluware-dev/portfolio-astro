@@ -1,14 +1,28 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ========================================
-	PALETA BASE
+	PALETA BASE (TOKENS)
 ======================================== */
 @theme {
-	--palette-bg: white;
-	--palette-fg: black;
+	/* light */
+	--palette-bg-light: #ffffff;
+	--palette-fg-light: #0b0b0c;
 
-	--palette-bg-dark: black;
-	--palette-fg-dark: white;
+	/* dark (near-black) */
+	--palette-bg-dark: #0b0b0c; /* OLED compatibility */
+	--palette-fg-dark: #f2f2f2;
+
+	/* dark overlay */
+	--palette-overlay-light: var(--palette-bg-light);
+	--palette-overlay-dark: #000000; /* overlay/scrim: avoid near-black gray */
+
+	/* surfaces */
+	--palette-surface-light: #f7f7f8;
+	--palette-surface-dark: #121214;
+
+	/* borders */
+	--palette-border-light: #e5e5e8;
+	--palette-border-dark: #1e1e22;
 }
 
 /* ========================================
@@ -16,14 +30,20 @@
 ======================================== */
 :root,
 [data-theme='light'] {
-	--color-bg: var(--palette-bg);
-	--color-fg: var(--palette-fg);
+	--color-bg: var(--palette-bg-light);
+	--color-fg: var(--palette-fg-light);
+	--color-overlay: var(--palette-overlay-light);
+	--color-surface: var(--palette-surface-light);
+	--color-border: var(--palette-border-light);
 }
 
 /* ========================================
 	DARK
-======================================== */
+	======================================== */
 [data-theme='dark'] {
 	--color-bg: var(--palette-bg-dark);
 	--color-fg: var(--palette-fg-dark);
+	--color-overlay: var(--palette-overlay-dark);
+	--color-surface: var(--palette-surface-dark);
+	--color-border: var(--palette-border-dark);
 }

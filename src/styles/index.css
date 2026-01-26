@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+@import './globals.css';
+
+@import './fonts.css';
+@import './tokens.css';
+
+@import './utilities.css';
+@import './triggers.css';

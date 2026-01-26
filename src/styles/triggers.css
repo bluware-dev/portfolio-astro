@@ -19,7 +19,7 @@
 
 	/* Overlay trigger */
 	#overlay {
-		@apply pointer-events-none bg-(--color-bg) opacity-100 transition-opacity duration-500 ease-in-out;
+		@apply pointer-events-none bg-(--color-overlay) opacity-100 transition-opacity duration-500 ease-in-out;
 	}
 	#overlay.trigger {
 		@apply opacity-0;
