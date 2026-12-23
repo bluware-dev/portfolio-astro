@@ -42,6 +42,15 @@ export const credentialDataLangMap: LangMap<CredentialItem[]> = {
 				'https://openbadgefactory.com/obv3/credentials/ffa0e2f347d290f77f33016202d17c7596700a04.html',
 		},
 		{
+			id: 'qa-automation',
+			title: 'Talento Tech | Automatización QA',
+			issuer: 'Talento Tech',
+			description:
+				'Cursada y evaluaciones completadas y aprobadas. La insignia todavía no fue emitida.',
+			competencies: [],
+			status: 'Aprobado | Insignia pendiente de emisión',
+		},
+		{
 			id: 'figma',
 			title: 'Talento Tech | Figma',
 			issuer: 'Ministerio de Educación de la Ciudad Autónoma de Buenos Aires',
@@ -58,15 +67,8 @@ export const credentialDataLangMap: LangMap<CredentialItem[]> = {
 				'Organización de archivos',
 			],
 			image: 'https://openbadgefactory.com/obv3/images/badge/0ffb9ba03bdb3caa07c08c1f6170ad4fb00b6d8d2441fea098952d0d028132f2',
-		},
-		{
-			id: 'qa-automation',
-			title: 'Talento Tech | Automatización QA',
-			issuer: 'Talento Tech',
-			description:
-				'Cursada y evaluaciones completadas y aprobadas. La insignia todavía no fue emitida.',
-			competencies: [],
-			status: 'Aprobado | Insignia pendiente de emisión',
+			credentialUrl:
+				'https://openbadgefactory.com/obv3/credentials/ffa0e2f347d290f77f33016202d17c7596700a04.html',
 		},
 	],
 	en: [
@@ -109,6 +111,15 @@ export const credentialDataLangMap: LangMap<CredentialItem[]> = {
 				'https://openbadgefactory.com/obv3/credentials/ffa0e2f347d290f77f33016202d17c7596700a04.html',
 		},
 		{
+			id: 'qa-automation',
+			title: 'Talento Tech | QA Automation',
+			issuer: 'Talento Tech',
+			description:
+				'Coursework and assessments completed and passed. The badge has not yet been issued.',
+			competencies: [],
+			status: 'Passed | Badge pending issuance',
+		},
+		{
 			id: 'figma',
 			title: 'Talento Tech | Figma',
 			issuer: 'Ministry of Education of the Autonomous City of Buenos Aires',
@@ -125,15 +136,8 @@ export const credentialDataLangMap: LangMap<CredentialItem[]> = {
 				'Professional file organization',
 			],
 			image: 'https://openbadgefactory.com/obv3/images/badge/0ffb9ba03bdb3caa07c08c1f6170ad4fb00b6d8d2441fea098952d0d028132f2',
-		},
-		{
-			id: 'qa-automation',
-			title: 'Talento Tech | QA Automation',
-			issuer: 'Talento Tech',
-			description:
-				'Coursework and assessments completed and passed. The badge has not yet been issued.',
-			competencies: [],
-			status: 'Passed | Badge pending issuance',
+			credentialUrl:
+				'https://openbadgefactory.com/obv3/credentials/ffa0e2f347d290f77f33016202d17c7596700a04.html',
 		},
 	],
 };

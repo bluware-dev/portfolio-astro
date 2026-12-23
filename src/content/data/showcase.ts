@@ -100,8 +100,7 @@ export const showcaseDataLangMap: LangMap<ShowcaseItem[]> = {
 				'JavaScript',
 			],
 			image: '/img/portfolio-react.webp',
-			projectUrl: 'https://bluware.vercel.app',
-			repositoryUrl: 'https://github.com/bluware-dev/portfolio',
+			projectUrl: 'https://bluware.vercel.app/',
 		},
 	],
 
@@ -199,8 +198,7 @@ export const showcaseDataLangMap: LangMap<ShowcaseItem[]> = {
 				'JavaScript',
 			],
 			image: '/img/portfolio-react.webp',
-			projectUrl: 'https://bluware.vercel.app',
-			repositoryUrl: 'https://github.com/bluware-dev/portfolio',
+			projectUrl: 'https://bluware.vercel.app/',
 		},
 	],
 };
