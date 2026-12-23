@@ -1,12 +1,12 @@
-<div align="center">
-
 # Blu Astro Portfolio Template
 
-[🇺🇸 English Version 🇬🇧](README.en.md)
+<div align="center">
 
-**Plantilla Profesional para Portfolios en Astro - Multilenguaje, Theming y Arquitectura Modular**
+[English Version](README.en.md)
 
-_Principios: Clean Architecture, Performance-First, TypeScript Estricto._
+**Plantilla de portfolio desarrollada con Astro, TypeScript y Tailwind CSS.**
+
+_Principios: arquitectura modular, tipado estricto y rendimiento._
 
 ---
 
@@ -17,106 +17,114 @@ _Principios: Clean Architecture, Performance-First, TypeScript Estricto._
 
 </div>
 
-## 📌 Visión General
+## Visión general
 
-Plantilla enfocada en **Astro SSG**, con arquitectura **desacoplada**, soporte **multilenguaje sin dependencias** y **theming sin FOUC** usando Tailwind 4.1. Es ideal para:
+Plantilla basada en **Astro SSG**, con arquitectura modular, soporte multilenguaje sin dependencias externas y un sistema de temas claro/oscuro que evita FOUC.
+
+Puede utilizarse como base para:
 
 - Portfolios personales.
-- Sitios corporativos ligeros.
-- Usuarios que quieran clonar y escalar con TypeScript y Astro.
+- Sitios web corporativos.
+- Proyectos que requieran una estructura modular con Astro y TypeScript.
 
-El proyecto actúa como **boilerplate**: estructura limpia, tipada y extendible.
+El repositorio funciona como un punto de partida extensible, con separación entre componentes, contenido, scripts y estilos.
 
-## ⚡ Características Principales
+## Características principales
 
-- **Astro SSG + SEO:** Metadatos completos, JSON-LD y soporte para OpenGraph.
-- **Multilenguaje sin librerías:** Sistema tipo i18n basado en `LangMap`, rutas `/es` y `/en` y contenido 100% desacoplado.
-- **Prevención de FOUC:** Sistema nativo para tema oscuro/claro usando `data-theme`.
-- **Arquitectura limpia:** Capas bien definidas: `features`, `ui`, `content`, `scripts` y `styles`.
-- **Tipado total:** TypeScript estricto para datos, componentes y scripts.
-- **Tailwind 4.1:** Tokens, utilidades personalizadas, variantes de tema y animaciones.
+- **Astro SSG y SEO:** metadatos, JSON-LD y Open Graph.
+- **Multilenguaje:** sistema basado en `LangMap`, con rutas `/es` y `/en`, sin dependencias adicionales.
+- **Theming:** temas claro y oscuro mediante `data-theme`, aplicados antes del renderizado para evitar FOUC.
+- **Arquitectura modular:** separación de `features`, `ui`, `content`, `scripts` y `styles`.
+- **TypeScript estricto:** tipado de datos, componentes y scripts.
+- **Tailwind CSS 4.1:** tokens, utilidades personalizadas, variantes de tema y animaciones.
 
-## 📁 Estructura del Proyecto
+## Estructura del proyecto
 
-```
+```text
 src/
 ├── components/
-│   ├── features/   # Layout UI (Layout, Navbar, Footer, ...)
-│   ├── sections/   # Secciones completas (Hero, About, Contact, ...)
-│   └── ui/         # Componentes atómicos (Card, Button, Section)
-├── content/        # Datos y textos por idioma (100% TS)
-│   ├── data/       # Perfil, experiencia, showcase, servicios
-│   ├── features/   # Diccionarios multilenguaje basados en components
-│   └── sections/   # ...
-├── pages/          # Enrutamiento SSG (/, /es, /en)
-├── scripts/        # MobileMenu, ThemeSwitch, LangSwitch, Animaciones
-└── styles/         # Tailwind, tokens, animaciones globales
+│   ├── features/   # Componentes de estructura: Layout, Navbar, Footer
+│   ├── sections/   # Secciones de página: Hero, About, Contact
+│   └── ui/         # Componentes reutilizables: Card, Button, Section
+├── content/
+│   ├── data/       # Perfil, experiencia, showcase y servicios
+│   ├── features/   # Diccionarios multilenguaje para componentes
+│   └── sections/   # Contenido multilenguaje de secciones
+├── pages/          # Rutas y páginas estáticas
+├── scripts/        # Menú móvil, temas, idioma y animaciones
+└── styles/         # Tailwind, tokens y estilos globales
 ```
 
-## 🧩 Arquitectura
+## Arquitectura
 
-### Clean Architecture Minimal
+La organización del proyecto separa las responsabilidades de presentación, contenido y comportamiento.
 
-- **UI atómica:** componentes puros.
-- **Features/Sections independientes:** cada sección/layout encapsula su diseño + props.
-- **Content desacoplado:** datos y textos no viven en componentes.
-- **Scripts de cliente minimalistas:** sin frameworks;
-  solo DOM + utilidades escalables.
+- **Componentes UI:** elementos reutilizables con responsabilidades acotadas.
+- **Features y Sections:** componentes que encapsulan estructuras y secciones de página.
+- **Contenido desacoplado:** datos y textos definidos fuera de los componentes visuales.
+- **Scripts de cliente:** funcionalidades implementadas con APIs nativas del navegador, sin incorporar frameworks adicionales.
 
-## 🌍 Sistema Multilenguaje (sin dependencias)
+## Sistema multilenguaje
 
-- Diccionarios tipados vía `LangMap<T>`.
-- Control centralizado en `content/{data,features,sections}`.
-- Extendible a rutas dedicadas: `/es`, `/en`, `/{lang}`.
-- Props limpias → UI completamente aislada de lógica de idioma.
+- Diccionarios tipados mediante `LangMap<T>`.
+- Contenido centralizado en `content/data`, `content/features` y `content/sections`.
+- Rutas independientes para cada idioma: `/es` y `/en`.
+- Componentes desacoplados de la lógica de selección de idioma.
 
-## 🎨 Tailwind 4.1 + Theming sin FOUC
+## Tailwind CSS 4.1 y theming
 
-- Sistema de tokens en `tokens.css`.
-- Variantes via tailwind `dark:*` selector.
-- `data-theme` en `<html>` aplicado antes del render para evitar parpadeos.
+- Sistema de tokens definido en `tokens.css`.
+- Variantes de tema mediante selectores de Tailwind.
+- Atributo `data-theme` aplicado sobre `<html>` antes del renderizado.
 - Animaciones globales y utilidades personalizadas.
 
-## 🛠️ Instalación
+## Instalación
+
+Requisitos: Node.js y npm | pnpm | bun.
 
 ```bash
 git clone https://github.com/bluware-dev/portfolio-astro.git
 cd portfolio-astro
-pnpm install
-pnpm dev
+bun install
+bun dev
 ```
 
-## 🚀 Despliegue
+## Despliegue
 
-Totalmente compatible con:
+Compatible con plataformas de despliegue estático como:
 
-- **Vercel** (CI/CD).
+- **Vercel**, con integración CI/CD.
 - Netlify.
 
-Incluye sitemap, robots.txt y metadatos completos.
+Incluye sitemap, `robots.txt` y metadatos para indexación y redes sociales.
 
-## 🧪 Calidad y Estándares
+## Calidad y estándares
 
-- **Prettier:** formateo consistente con plugins Astro + Tailwind.
-- **ESLint:** reglas estrictas, import/order, TS estricto, argumentos ignorados con prefijo `_`.
-- **Documentación:** JSDoc minimal para mantener consistencia.
+- **Prettier:** formato consistente mediante plugins para Astro y Tailwind CSS.
+- **ESLint:** reglas de análisis estático, orden de imports y configuración para TypeScript.
+- **TypeScript:** modo estricto.
+- **JSDoc:** documentación puntual para funciones y estructuras que lo requieren.
 
-## 🧱 Extensibilidad
+## Extensibilidad
 
-La arquitectura permite agregar fácilmente:
+La estructura permite incorporar:
 
-- Más idiomas
-- GSAP/Motion
-- Frameworks (Ej: React)
-- ThreeJS (o R3F)
-- Nuevas secciones en `sections` / `features`
-- Nuevos temas en Tailwind
-- Consumo de APIs
+- Nuevos idiomas.
+- GSAP u otras bibliotecas de animación.
+- Componentes React.
+- Three.js o React Three Fiber.
+- Nuevas secciones y funcionalidades.
+- Variantes de temas y tokens.
+- Integraciones con APIs externas.
 
-## 📄 Licencia
+## Licencia
 
-Este proyecto está bajo licencia **[MIT](LICENSE)**.
+Distribuido bajo la licencia **[MIT](LICENSE)**.
 
 ---
 
-Plantilla lista para clonar, extender y desplegar.
+<div align="center">
+
+_Plantilla de portfolio desarrollada con Astro._
+
+</div>

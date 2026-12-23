@@ -1,12 +1,12 @@
-<div align="center">
-
 # Blu Astro Portfolio Template
 
-[🇪🇸 Versión en Español 🇪🇸](README.md)
+<div align="center">
 
-**Professional Astro Portfolio Template – Multilanguage, Theming, and Modular Architecture**
+[Versión en español](README.md)
 
-_Principles: Clean Architecture, Performance-First, Strict TypeScript._
+**Portfolio template built with Astro, TypeScript, and Tailwind CSS.**
+
+_Principles: modular architecture, strict typing, and performance._
 
 ---
 
@@ -17,105 +17,114 @@ _Principles: Clean Architecture, Performance-First, Strict TypeScript._
 
 </div>
 
-## 📌 Overview
+## Overview
 
-Template focused on **Astro SSG**, with **decoupled architecture**, **multilanguage support without dependencies**, and **FOUC-free theming** using Tailwind 4.1. Ideal for:
+A template based on **Astro SSG**, featuring a modular architecture, dependency-free multilingual support, and a light/dark theme system designed to prevent FOUC.
+
+It can be used as a starting point for:
 
 - Personal portfolios.
-- Lightweight corporate websites.
-- Users who want a cloneable, scalable setup with TypeScript and Astro.
+- Corporate websites.
+- Projects requiring a modular Astro and TypeScript structure.
 
-The project acts as a **boilerplate**: clean, fully typed, and extendable structure.
+The repository provides an extensible foundation with clear separation between components, content, scripts, and styles.
 
-## ⚡ Key Features
+## Key Features
 
-- **Astro SSG + SEO:** Full metadata, JSON-LD, and OpenGraph support.
-- **Multilanguage without libraries:** `LangMap`-based system, `/en` and `/es` routes, fully decoupled content.
-- **FOUC prevention:** Native dark/light theme system using `data-theme`.
-- **Clean architecture:** Well-defined layers: `features`, `ui`, `content`, `scripts`, and `styles`.
-- **Full typing:** Strict TypeScript for data, components, and scripts.
-- **Tailwind 4.1:** Tokens, custom utilities, theme variants, and animations.
+- **Astro SSG and SEO:** metadata, JSON-LD, and Open Graph support.
+- **Multilingual support:** `LangMap`-based system with `/en` and `/es` routes, without additional dependencies.
+- **Theming:** light and dark themes using `data-theme`, applied before rendering to prevent FOUC.
+- **Modular architecture:** separation of `features`, `ui`, `content`, `scripts`, and `styles`.
+- **Strict TypeScript:** typed data, components, and scripts.
+- **Tailwind CSS 4.1:** design tokens, custom utilities, theme variants, and animations.
 
-## 📁 Project Structure
+## Project Structure
 
-```
+```text
 src/
 ├── components/
-│   ├── features/   # Layout UI (Layout, Navbar, Footer, ...)
-│   ├── sections/   # Full sections (Hero, About, Contact, ...)
-│   └── ui/         # Atomic components (Card, Button, Section)
-├── content/        # Data and texts by language (100% TS)
-│   ├── data/       # Profile, experience, showcase, services
-│   ├── features/   # Multilanguage dictionaries for components
-│   └── sections/   # ...
-├── pages/          # SSG routing (/, /en, /es)
-├── scripts/        # MobileMenu, ThemeSwitch, LangSwitch, Animations
-└── styles/         # Tailwind, tokens, global animations
+│   ├── features/   # Layout components: Layout, Navbar, Footer
+│   ├── sections/   # Page sections: Hero, About, Contact
+│   └── ui/         # Reusable components: Card, Button, Section
+├── content/
+│   ├── data/       # Profile, experience, showcase, and services
+│   ├── features/   # Multilingual dictionaries for components
+│   └── sections/   # Multilingual section content
+├── pages/          # Static routes and pages
+├── scripts/        # Mobile menu, themes, language, and animations
+└── styles/         # Tailwind, tokens, and global styles
 ```
 
-## 🧩 Architecture
+## Architecture
 
-### Minimal Clean Architecture
+The project separates presentation, content, and behavior into distinct responsibilities.
 
-- **Atomic UI:** pure components.
-- **Independent Features/Sections:** each section/layout encapsulates its design + props.
-- **Decoupled content:** data and texts live outside components.
-- **Minimal client scripts:** no frameworks; only DOM + scalable utilities.
+- **UI components:** reusable elements with well-defined responsibilities.
+- **Features and Sections:** components encapsulating page structures and sections.
+- **Decoupled content:** data and text defined outside visual components.
+- **Client scripts:** functionality implemented with native browser APIs, without additional frameworks.
 
-## 🌍 Multilanguage System (No Dependencies)
+## Multilingual System
 
-- Typed dictionaries via `LangMap<T>`.
-- Centralized control in `content/{data,features,sections}`.
-- Extendable to dedicated routes: `/en`, `/es`, `/{lang}`.
-- Clean props → UI completely isolated from language logic.
+- Typed dictionaries through `LangMap<T>`.
+- Content centralized in `content/data`, `content/features`, and `content/sections`.
+- Dedicated routes for each language: `/en` and `/es`.
+- Components remain independent of language selection logic.
 
-## 🎨 Tailwind 4.1 + FOUC-Free Theming
+## Tailwind CSS 4.1 and Theming
 
-- Token system in `tokens.css`.
-- Variants via Tailwind `dark:*` selector.
-- `data-theme` on `<html>` applied before render to prevent flashes.
+- Design tokens defined in `tokens.css`.
+- Theme variants using Tailwind selectors.
+- `data-theme` applied to `<html>` before rendering.
 - Global animations and custom utilities.
 
-## 🛠️ Installation
+## Installation
+
+Requirements: Node.js and npm | pnpm | bun.
 
 ```bash
 git clone https://github.com/bluware-dev/portfolio-astro.git
 cd portfolio-astro
-pnpm install
-pnpm dev
+bun install
+bun dev
 ```
 
-## 🚀 Deployment
+## Deployment
 
-Fully compatible with:
+Compatible with static deployment platforms such as:
 
-- **Vercel** (CI/CD)
-- Netlify
+- **Vercel**, with CI/CD integration.
+- Netlify.
 
-Includes sitemap, robots.txt, and full metadata.
+Includes a sitemap, `robots.txt`, and metadata for indexing and social media.
 
-## 🧪 Quality & Standards
+## Quality and Standards
 
-- **Prettier:** consistent formatting with Astro + Tailwind plugins.
-- **ESLint:** strict rules, import/order, strict TS, ignored args prefixed with `_`.
-- **Documentation:** minimal JSDoc for consistency.
+- **Prettier:** consistent formatting through Astro and Tailwind CSS plugins.
+- **ESLint:** static analysis rules, import ordering, and TypeScript configuration.
+- **TypeScript:** strict mode.
+- **JSDoc:** targeted documentation for functions and structures where needed.
 
-## 🧱 Extensibility
+## Extensibility
 
-Architecture allows easy addition of:
+The structure supports the addition of:
 
-- More languages
-- GSAP/Motion
-- Frameworks (e.g., React)
-- ThreeJS (or R3F)
-- New sections in `sections` / `features`
-- New Tailwind themes
-- API consumption
+- More languages.
+- GSAP and other animation libraries.
+- React components.
+- Three.js or React Three Fiber.
+- New sections and features.
+- Theme variants and design tokens.
+- External API integrations.
 
-## 📄 License
+## License
 
-This project is licensed under **[MIT](LICENSE)**.
+Distributed under the **[MIT License](LICENSE)**.
 
 ---
 
-Template ready to clone, extend, and deploy.
+<div align="center">
+
+_Portfolio template built with Astro._
+
+</div>
