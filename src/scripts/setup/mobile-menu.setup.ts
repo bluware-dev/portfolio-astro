@@ -2,28 +2,47 @@
 
 /**
  * @function setupMobileMenu
- * @description Inicializa el sistema de menú móvil.
- * Agrega 'click listeners' al botón toggle y a los enlaces del menú
- * para alternar la clase 'trigger' y gestionar la accesibilidad (A11y).
+ * @description Inicializa el menú móvil con cierre por intención (click fuera),
+ * control de A11y y bloqueo temporal de scroll.
  * @returns {void}
  */
 export function setupMobileMenu(): void {
-	const toggle: HTMLElement | null = document.getElementById('menu-toggle');
-	const menu: HTMLElement | null = document.getElementById('mobile-menu');
+	const toggle = document.getElementById('menu-toggle');
+	const menu = document.getElementById('mobile-menu');
+	const body = document.documentElement;
 
 	if (!toggle || !menu) return;
 
-	const toggleMenu = () => {
-		menu.classList.toggle('trigger'); // Clase de estado
+	const isOpen = (): boolean => menu.classList.contains('trigger');
 
-		// A11y:** Actualiza el estado del botón
-		const isOpen: boolean = menu.classList.contains('trigger');
-		toggle.setAttribute('aria-expanded', String(isOpen));
+	const openMenu = (): void => {
+		menu.classList.add('trigger');
+		body.classList.add('overflow-hidden'); // scroll lock
+		toggle.setAttribute('aria-expanded', 'true');
 	};
 
+	const closeMenu = (): void => {
+		menu.classList.remove('trigger');
+		body.classList.remove('overflow-hidden');
+		toggle.setAttribute('aria-expanded', 'false');
+	};
+
+	const toggleMenu = (e?: Event): void => {
+		e?.stopPropagation();
+		isOpen() ? closeMenu() : openMenu();
+	};
+
+	// Toggle button
 	toggle.addEventListener('click', toggleMenu);
 
-	menu.querySelectorAll('a').forEach((link) => {
-		link.addEventListener('click', toggleMenu);
+	// Click dentro del menú: cerrar por intención (cualquier elemento)
+	menu.addEventListener('click', (e) => {
+		e.stopPropagation();
+		closeMenu();
+	});
+
+	// Click fuera del menú
+	document.addEventListener('click', () => {
+		if (isOpen()) closeMenu();
 	});
 }
