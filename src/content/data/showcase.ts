@@ -86,17 +86,6 @@ export const showcaseDataLangMap: LangMap<ShowcaseItem[]> = {
 			repositoryUrl: 'https://github.com/bluware-dev/fakestore-cli',
 		},
 		{
-			id: 'portfolio-astro',
-			title: 'Portfolio Astro',
-			summary:
-				'Portfolio profesional desarrollado con Astro y TypeScript.',
-			description:
-				'Cuenta con arquitectura modular, internacionalización y temas claro y oscuro.',
-			technologies: ['Astro', 'TypeScript', 'Tailwind CSS'],
-			projectUrl: 'https://bluware-astro.vercel.app',
-			repositoryUrl: 'https://github.com/bluware-dev/portfolio-astro',
-		},
-		{
 			id: 'portfolio-react',
 			title: 'Portfolio React',
 			summary:
