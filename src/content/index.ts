@@ -6,6 +6,7 @@ import {
 	experienceDataLangMap,
 	servicesDataLangMap,
 	showcaseDataLangMap,
+	credentialDataLangMap,
 } from '@/content/data';
 import { navbarLangMap, footerLangMap } from '@/content/features';
 import {
@@ -35,6 +36,7 @@ interface ContentLang {
 		profile: (typeof profileDataLangMap)[string];
 		services: (typeof servicesDataLangMap)[string];
 		showcase: (typeof showcaseDataLangMap)[string];
+		credentials: (typeof credentialDataLangMap)[string];
 		experience: (typeof experienceDataLangMap)[string];
 		socials: typeof socials;
 	};
@@ -58,6 +60,7 @@ export const content: LangMap<ContentLang> = {
 			profile: profileDataLangMap.es,
 			services: servicesDataLangMap.es,
 			showcase: showcaseDataLangMap.es,
+			credentials: credentialDataLangMap.es,
 			experience: experienceDataLangMap.es,
 			socials,
 		},
@@ -79,6 +82,7 @@ export const content: LangMap<ContentLang> = {
 			profile: profileDataLangMap.en,
 			services: servicesDataLangMap.en,
 			showcase: showcaseDataLangMap.en,
+			credentials: credentialDataLangMap.en,
 			experience: experienceDataLangMap.en,
 			socials,
 		},

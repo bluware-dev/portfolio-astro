@@ -8,14 +8,19 @@ import Section from '@/components/ui/Section.astro';
 
 import Landing from '@/components/ui/Landing.astro';
 
-import type { ExperienceItem, ExperienceLang } from '@/content/types';
+import type {
+	CredentialItem,
+	ExperienceItem,
+	ExperienceLang,
+} from '@/content/types';
 
 interface Props {
 	lang: ExperienceLang;
 	experience: ExperienceItem[];
+	credentials: CredentialItem[];
 }
 
-const { lang, experience }: Props = Astro.props;
+const { lang, experience, credentials }: Props = Astro.props;
 ---
 
 <Section id="experience">
@@ -30,6 +35,70 @@ const { lang, experience }: Props = Astro.props;
 						</Card>
 					))
 				}
+			</div>
+			<div class="mt-12">
+				<h3 class="text-center text-xl font-semibold">
+					{lang.credentialsTitle}
+				</h3>
+				<div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+					{
+						credentials.map((credential) => (
+							<Card
+								id={`credential-${credential.id}`}
+								title={credential.title}
+								class="h-full"
+							>
+								<div class="flex flex-col gap-4 sm:flex-row">
+									{credential.image && (
+										<img
+											src={credential.image}
+											alt={`${lang.badgeAlt}: ${credential.title}`}
+											loading="lazy"
+											class="mx-auto h-24 w-24 shrink-0 object-contain sm:mx-0"
+										/>
+									)}
+									<div class="min-w-0">
+										<p class="text-sm font-medium opacity-70">
+											{credential.issuer}
+										</p>
+										<p class="mt-2 text-sm opacity-80">
+											{credential.description}
+										</p>
+										{credential.status && (
+											<p
+												role="status"
+												class="mt-3 inline-block rounded-full border px-3 py-1 text-xs font-medium"
+											>
+												{credential.status}
+											</p>
+										)}
+										{credential.competencies.length > 0 && (
+											<ul class="mt-3 flex flex-wrap gap-2">
+												{credential.competencies.map(
+													(competency) => (
+														<li class="rounded-full border px-2.5 py-1 text-xs opacity-80">
+															{competency}
+														</li>
+													)
+												)}
+											</ul>
+										)}
+										{credential.credentialUrl && (
+											<a
+												href={credential.credentialUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="mt-3 inline-block text-sm underline"
+											>
+												{lang.viewCredential}
+											</a>
+										)}
+									</div>
+								</div>
+							</Card>
+						))
+					}
+				</div>
 			</div>
 		</Landing>
 	</Container>

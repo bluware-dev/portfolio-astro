@@ -6,36 +6,37 @@ import type { ExperienceItem } from '@/content/types/schema';
 export const experienceDataLangMap: LangMap<ExperienceItem[]> = {
 	es: [
 		{
-			title: 'Frontend Minimalista',
+			title: 'Desarrollador de Software | Consultora Privada de Desarrollo de Software | 2025',
 			description:
-				'Desarrollos con Vite, React, Tailwind, GSAP y Astro; priorizando escalabilidad y rendimiento.',
+				'Desarrollo de aplicaciones web para clientes con JavaScript y TypeScript. Diseño de arquitecturas modulares, documentación técnica y despliegue de proyectos, en colaboración con clientes y equipos de desarrollo.',
 		},
 		{
-			title: 'Backend Node',
+			title: 'Tutor Extracurricular de Pensamiento Computacional | UBA XXI | 2024–2025',
 			description:
-				'Desarrollo de servicios API REST con Node y ExpressJS.',
+				'Enseñanza de programación y algoritmos con Python. Diseño de ejercicios prácticos y material didáctico; acompañamiento en resolución de problemas, estructuras de datos y pensamiento lógico.',
 		},
 		{
-			title: 'DevOps & CI/CD',
+			title: 'Formación autodidacta',
 			description:
-				'Despliegues óptimos de Containers/Virtualización Linux con Docker/Podman y QEMU/VirtManager, implementación de pipelines CI/CD vía GitHub Actions.',
+				'Estudio independiente de arquitectura de software, sistemas operativos, Linux, DevOps, Git y GitHub.',
 		},
 	],
 
 	en: [
 		{
-			title: 'Minimalist Frontend',
+			title: 'Software Developer | Private Software Development Consultancy | 2025',
 			description:
-				'Development with Vite, React, Tailwind, GSAP, and Astro; prioritizing scalability and performance.',
+				'Built web applications for clients using JavaScript and TypeScript. Designed modular architectures, documented technical decisions, and deployed projects in collaboration with clients and development teams.',
 		},
 		{
-			title: 'Node Backend',
-			description: 'REST API development using Node and ExpressJS.',
+			title: 'Extracurricular Computational Thinking Tutor | UBA XXI | 2024–2025',
+			description:
+				'Taught programming and algorithms with Python. Designed practical exercises and learning materials, and supported students with problem-solving, data structures, and logical reasoning.',
 		},
 		{
-			title: 'DevOps & CI/CD',
+			title: 'Independent Study',
 			description:
-				'Optimized Linux container/virtualization deployments with Docker/Podman and QEMU/VirtManager, plus CI/CD pipelines via GitHub Actions.',
+				'Independent study in software architecture, operating systems, Linux, DevOps, Git, and GitHub.',
 		},
 	],
 };

@@ -14,24 +14,7 @@ interface Props {
 
 const { lang, showcase }: Props = Astro.props;
 
-import fs from 'node:fs';
-import path from 'node:path';
 import Heading from '../ui/Heading.astro';
-
-const isCDN = (str: string): boolean =>
-	/^(https?:\/\/)?(www\.)?[\w.-]+\.[a-z]{2,6}(\/[\w./-]*)?$/.test(str);
-
-const showcaseSafe = showcase.map((item): ShowcaseItem => {
-	const filename = item.image ?? '';
-	const localPath = path.join(process.cwd(), 'public', 'img', filename);
-
-	const resolved = fs.existsSync(localPath)
-		? `/img/${filename}`
-		: isCDN(filename)
-			? filename
-			: undefined;
-	return { ...item, image: resolved };
-});
 
 const getMediaType = (
 	filename: string | null | undefined
@@ -53,20 +36,26 @@ const getMediaType = (
 
 			<div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-1 lg:flex-col">
 				{
-					showcaseSafe.map((item) => (
+					showcase.map((item) => (
 						<Card
+							id={item.id}
 							title={item.title}
 							class="flex flex-col items-center gap-3"
 						>
-							<div>
-								<p class="mb-2 text-center">{item.about}</p>
+							<div class="w-full">
+								<p class="mb-2 text-center font-medium">
+									{item.summary}
+								</p>
+								<p class="mb-3 text-center text-sm opacity-80">
+									{item.description}
+								</p>
 								{item.image ? (
 									getMediaType(item.image) === 'image' ? (
 										<img
 											src={item.image}
 											alt={item.title}
 											loading="lazy"
-											class="mx-auto w-auto object-cover p-4 sm:h-100"
+											class="mx-auto w-auto object-contain p-4 sm:h-100"
 										/>
 									) : getMediaType(item.image) === 'video' ? (
 										<video
@@ -74,6 +63,7 @@ const getMediaType = (
 											class="pointer-events-none mx-auto w-auto object-cover p-4 sm:h-100"
 											loop
 											muted
+											playsinline
 											autoplay
 										/>
 									) : (
@@ -85,6 +75,18 @@ const getMediaType = (
 									<div class="mx-auto flex h-30 w-50 items-center justify-center rounded-md border border-dashed p-4 text-center text-sm opacity-70 md:h-50 md:w-100 lg:h-8 lg:w-120">
 										{lang.noImage}
 									</div>
+								)}
+								{item.technologies.length > 0 && (
+									<ul
+										aria-label={lang.technologiesLabel}
+										class="mx-auto mb-4 flex max-w-4xl flex-wrap justify-center gap-2"
+									>
+										{item.technologies.map((technology) => (
+											<li class="rounded-full border px-3 py-1 text-xs opacity-80">
+												{technology}
+											</li>
+										))}
+									</ul>
 								)}
 								<p class="text-center text-sm font-medium">
 									{item.projectUrl ? (

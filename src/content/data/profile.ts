@@ -5,21 +5,21 @@ import type { Profile } from '@/content/types/schema';
 
 export const profileDataLangMap: LangMap<Profile> = {
 	es: {
-		name: 'Elian (Blu) Jofré',
+		name: 'Elian Jofré (Blu)',
 		role: 'Desarrollador de Software',
 		location: 'Buenos Aires, Argentina',
 		description:
-			'Especializado en backend, automatización y despliegue eficiente de servicios web.',
-		about: 'Apasionado por la optimización de procesos y la calidad del código. Combino modularidad, eficiencia y buenas prácticas de ingeniería para entregar soluciones escalables y mantenibles. Manejo Python, JavaScript y entornos Linux con destreza.',
+			'Desarrollo aplicaciones web y diseño de software modular. Trabajo con sistemas basados en Linux y automatización utilizando JavaScript, TypeScript, Python y Bash.',
+		about: 'Desarrollo aplicaciones web y diseño de software modular. Trabajo con sistemas basados en Linux y automatización con JavaScript, TypeScript, Python y Bash. También enseño programación y pensamiento computacional.',
 		website: 'https://bluware-astro.vercel.app',
 	},
 	en: {
-		name: 'Elian (Blu) Jofré',
+		name: 'Elian Jofré (Blu)',
 		role: 'Software Developer',
 		location: 'Buenos Aires, Argentina',
 		description:
-			'Specialized in backend, automation, and efficient web service deployment.',
-		about: 'Passionate about optimizing processes and delivering high-quality code. I combine modularity, efficiency, and engineering best practices to build scalable and maintainable solutions. Skilled in Python, JavaScript, and Linux environments.',
+			'I build web applications and design modular software. My work includes Linux-based systems and automation using JavaScript, TypeScript, Python, and Bash.',
+		about: 'I build web applications and design modular software. My work includes Linux-based systems and automation using JavaScript, TypeScript, Python, and Bash. I also teach programming and computational thinking.',
 		website: 'https://bluware-astro.vercel.app/en',
 	},
 };

@@ -34,7 +34,7 @@ const {
 	jsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
-		name: 'Elian Jofre',
+		name: 'Elian Jofré (Blu)',
 		alternateName: [
 			'Elian Jofre',
 			'elian jofre',
@@ -52,11 +52,6 @@ const {
 		],
 		jobTitle: content[lang].data.profile.role,
 		url: content[lang].data.profile.website,
-		worksFor: {
-			'@type': 'Organization',
-			name: 'BinSystem Solutions',
-			url: 'https://binsystem.vercel.app',
-		},
 		sameAs: [
 			'https://bluware.vercel.app',
 			'https://github.com/bluware-dev',
@@ -86,6 +81,7 @@ const {
 	<Experience
 		lang={content[lang].sections.experience}
 		experience={content[lang].data.experience}
+		credentials={content[lang].data.credentials}
 	/>
 	<Showcase
 		lang={content[lang].sections.showcase}

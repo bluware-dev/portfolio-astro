@@ -16,11 +16,25 @@ export interface SocialItem {
 }
 
 export interface ShowcaseItem {
+	id: string;
 	title: string;
-	about?: string;
+	summary: string;
+	description: string;
+	technologies: string[];
 	image?: string;
 	projectUrl?: string;
 	repositoryUrl?: string;
+}
+
+export interface CredentialItem {
+	id: string;
+	title: string;
+	issuer: string;
+	description: string;
+	competencies: string[];
+	image?: string;
+	credentialUrl?: string;
+	status?: string;
 }
 
 export interface ServiceItem {
@@ -44,6 +58,9 @@ export interface ContactLang {
 
 export interface ExperienceLang {
 	title: string;
+	credentialsTitle: string;
+	viewCredential: string;
+	badgeAlt: string;
 }
 
 export interface FooterLang {
@@ -72,4 +89,5 @@ export interface ShowcaseLang {
 	viewProject: string;
 	viewRepository: string;
 	noImage: string;
+	technologiesLabel: string;
 }

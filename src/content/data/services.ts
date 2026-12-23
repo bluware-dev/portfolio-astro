@@ -6,36 +6,57 @@ import type { ServiceItem } from '@/content/types/schema';
 export const servicesDataLangMap: LangMap<ServiceItem[]> = {
 	es: [
 		{
-			title: 'Desarrollo Frontend',
-			description:
-				'Sitios minimalistas de alto rendimiento con Astro y/o React, Tailwind moderno y animaciones profesionales con GSAP',
+			title: 'Lenguajes y scripting',
+			description: 'JavaScript, TypeScript, Python y Bash.',
 		},
 		{
-			title: 'Desarrollo Backend',
+			title: 'Desarrollo web',
 			description:
-				'APIs ligeras, seguras y escalables con Node y ExpressJS.',
+				'Astro, React, Node.js, Express, HTML, CSS y Tailwind CSS.',
 		},
 		{
-			title: 'Automatización',
-			description:
-				'Integraciones de procesos en sistemas Linux y pipelines de productividad.',
+			title: 'Bases de datos y servicios',
+			description: 'Firebase, Firestore y SQLite.',
+		},
+		{
+			title: 'Testing',
+			description: 'Pytest, Selenium y Requests.',
+		},
+		{
+			title: 'Análisis de datos',
+			description: 'Pandas, NumPy, Matplotlib, Seaborn y Plotly.',
+		},
+		{
+			title: 'Sistemas y herramientas',
+			description: 'Linux, Git, GitHub, Google Colab y Jupyter Notebook.',
 		},
 	],
 	en: [
 		{
-			title: 'Frontend Development',
-			description:
-				'High-performance minimalist websites built with Astro and/or React, modern Tailwind, and professional animations using GSAP.',
+			title: 'Languages and Scripting',
+			description: 'JavaScript, TypeScript, Python, and Bash.',
 		},
 		{
-			title: 'Backend Development',
+			title: 'Web Development',
 			description:
-				'Lightweight, secure, and scalable APIs built with Node and ExpressJS.',
+				'Astro, React, Node.js, Express, HTML, CSS, and Tailwind CSS.',
 		},
 		{
-			title: 'Automation',
+			title: 'Databases and Services',
+			description: 'Firebase, Firestore, and SQLite.',
+		},
+		{
+			title: 'Testing',
+			description: 'Pytest, Selenium, and Requests.',
+		},
+		{
+			title: 'Data Analytics',
+			description: 'Pandas, NumPy, Matplotlib, Seaborn, and Plotly.',
+		},
+		{
+			title: 'Systems and Tools',
 			description:
-				'Process integrations in Linux systems and productivity pipelines.',
+				'Linux, Git, GitHub, Google Colab, and Jupyter Notebook.',
 		},
 	],
 };
